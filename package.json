@@ -1,0 +1,22 @@
+{
+  "name": "mevn-workspace",
+  "private": true,
+  "version": "1.0.0",
+  "workspaces": [
+    "finals-mevn",
+    "finals-mevn-server"
+  ],
+  "scripts": {
+    "dev": "concurrently \"npm:dev:client\" \"npm:dev:server\"",
+    "dev:client": "cd finals-mevn && npm run dev -- --host",
+    "dev:server": "cd finals-mevn-server && npm run dev",
+    "start": "concurrently \"npm:start:client\" \"npm:start:server\"",
+    "start:client": "cd finals-mevn && npm run preview",
+    "start:server": "cd finals-mevn-server && npm start"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2"
+  }
+}
+
+
